@@ -1,0 +1,27 @@
+name: plate_recognition_system 
+description: Frontend de la aplicación para el reconocimiento de placas y consulta de infracciones.
+publish_to: 'none' 
+
+environment:
+  sdk: '>=3.10.0 <4.0.0' 
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Cliente HTTP
+  http: ^1.1.0 
+  
+  # Dependencias faltantes para la lógica de la cámara e interfaz
+  image_picker: ^1.0.4  # Librería para seleccionar/tomar fotos
+  intl: ^0.18.1         # Librería para formatear fechas y dinero
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/

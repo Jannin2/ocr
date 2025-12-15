@@ -1,0 +1,666 @@
+2025-12-14 02:28:35.753 | INFO     | app.main:startup_event:34 - --- OCR Plate Recognition Service v1.0.0 iniciando... ---
+2025-12-14 02:28:35.755 | INFO     | app.main:startup_event:36 - Modo DEBUG activado.
+2025-12-14 02:30:09.839 | ERROR    | app.routes.ocr:detect_plate_and_ocr:103 - Error inesperado en el procesamiento OCR: 'PlateDetector' object has no attribute 'model'
+Traceback (most recent call last):
+
+  File "/usr/local/bin/uvicorn", line 8, in <module>
+    sys.exit(main())
+    │   │    └ <Command main>
+    │   └ <built-in function exit>
+    └ <module 'sys' (built-in)>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1485, in __call__
+    return self.main(*args, **kwargs)
+           │    │     │       └ {}
+           │    │     └ ()
+           │    └ <function Command.main at 0x7f915e40dd00>
+           └ <Command main>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1406, in main
+    rv = self.invoke(ctx)
+         │    │      └ <click.core.Context object at 0x7f915f3d5050>
+         │    └ <function Command.invoke at 0x7f915e40d9e0>
+         └ <Command main>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1269, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           │   │      │    │           │   └ {'host': '0.0.0.0', 'port': 8000, 'app': 'app.main:app', 'uds': None, 'fd': None, 'reload': False, 'reload_dirs': (), 'reload...
+           │   │      │    │           └ <click.core.Context object at 0x7f915f3d5050>
+           │   │      │    └ <function main at 0x7f915e231da0>
+           │   │      └ <Command main>
+           │   └ <function Context.invoke at 0x7f915e40cc20>
+           └ <click.core.Context object at 0x7f915f3d5050>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 824, in invoke
+    return callback(*args, **kwargs)
+           │         │       └ {'host': '0.0.0.0', 'port': 8000, 'app': 'app.main:app', 'uds': None, 'fd': None, 'reload': False, 'reload_dirs': (), 'reload...
+           │         └ ()
+           └ <function main at 0x7f915e231da0>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/main.py", line 418, in main
+    run(
+    └ <function run at 0x7f915e3b7560>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/main.py", line 587, in run
+    server.run()
+    │      └ <function Server.run at 0x7f915e260a40>
+    └ <uvicorn.server.Server object at 0x7f915e5ff9d0>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 62, in run
+    return asyncio.run(self.serve(sockets=sockets))
+           │       │   │    │             └ None
+           │       │   │    └ <function Server.serve at 0x7f915e260ae0>
+           │       │   └ <uvicorn.server.Server object at 0x7f915e5ff9d0>
+           │       └ <function run at 0x7f915f0e7560>
+           └ <module 'asyncio' from '/usr/local/lib/python3.11/asyncio/__init__.py'>
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           │      │   └ <coroutine object Server.serve at 0x7f915e1b7450>
+           │      └ <function Runner.run at 0x7f915e5d7e20>
+           └ <asyncio.runners.Runner object at 0x7f915dd930d0>
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<Server.serve() running at /usr/local/lib/python3.11/site-packages/uvicorn/server.py:82> wai...
+           │    │     └ <cyfunction Loop.run_until_complete at 0x7f915dd79a80>
+           │    └ <uvloop.Loop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x7f915dd930d0>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/httptools_impl.py", line 419, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+                   └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x7f915dd93890>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 84, in __call__
+    return await self.app(scope, receive, send)
+                 │    │   │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901dcda0...
+                 │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901dc...
+                 │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+                 │    └ <fastapi.applications.FastAPI object at 0x7f915cf46510>
+                 └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x7f915dd93890>
+  File "/usr/local/lib/python3.11/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+                           │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901dcda0...
+                           │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901dc...
+                           └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+  File "/usr/local/lib/python3.11/site-packages/starlette/applications.py", line 123, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901dcda0...
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901dc...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x7f901dcb0fd0>
+          └ <fastapi.applications.FastAPI object at 0x7f915cf46510>
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+          │    │   │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x7f901dcc62a0>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901dc...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x7f901dcb16d0>
+          └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x7f901dcb0fd0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+          │                            │    │    │     │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x7f901dcc62a0>
+          │                            │    │    │     │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901dc...
+          │                            │    │    │     └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │                            │    │    └ <starlette.requests.Request object at 0x7f901dcb3090>
+          │                            │    └ <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>
+          │                            └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x7f901dcb16d0>
+          └ <function wrap_app_handling_exceptions at 0x7f915cfc84a0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dcc6480>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901dc...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          └ <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 762, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dcc6480>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901dc...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <bound method Router.app of <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>>
+          └ <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 782, in app
+    await route.handle(scope, receive, send)
+          │     │      │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dcc6480>
+          │     │      │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901dc...
+          │     │      └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │     └ <function Route.handle at 0x7f915cfc9c60>
+          └ APIRoute(path='/api/v1/ocr/detect', name='detect_plate_and_ocr', methods=['POST'])
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dcc6480>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901dc...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <function request_response.<locals>.app at 0x7f901dcc5f80>
+          └ APIRoute(path='/api/v1/ocr/detect', name='detect_plate_and_ocr', methods=['POST'])
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+          │                            │    │        │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dcc6480>
+          │                            │    │        │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901dc...
+          │                            │    │        └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │                            │    └ <starlette.requests.Request object at 0x7f901e239990>
+          │                            └ <function request_response.<locals>.app.<locals>.app at 0x7f901dcc6520>
+          └ <function wrap_app_handling_exceptions at 0x7f915cfc84a0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dcc6660>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901dc...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          └ <function request_response.<locals>.app.<locals>.app at 0x7f901dcc6520>
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 72, in app
+    response = await func(request)
+                     │    └ <starlette.requests.Request object at 0x7f901e239990>
+                     └ <function get_request_handler.<locals>.app at 0x7f901dcc5ee0>
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 294, in app
+    raw_response = await run_endpoint_function(
+                         └ <function run_endpoint_function at 0x7f915d183e20>
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+                 │         │      └ {'file': UploadFile(filename='image.jpg', size=1267818, headers=Headers({'content-disposition': 'form-data; name="file"; file...
+                 │         └ <function detect_plate_and_ocr at 0x7f901dc963e0>
+                 └ <fastapi.dependencies.models.Dependant object at 0x7f901dcbff50>
+
+> File "/app/app/routes/ocr.py", line 49, in detect_plate_and_ocr
+    cropped_plate_image, detections = detector.detect_and_crop_plate(image_np)
+                                      │        │                     └ array([[[ 92,  76,  77],
+                                      │        │                               [ 92,  76,  77],
+                                      │        │                               [ 92,  76,  77],
+                                      │        │                               ...,
+                                      │        │                               [ 51,  70,  73],
+                                      │        │                               [ 52...
+                                      │        └ <function PlateDetector.detect_and_crop_plate at 0x7f913abedc60>
+                                      └ <app.services.detector.PlateDetector object at 0x7f901dc99d90>
+
+  File "/app/app/services/detector.py", line 29, in detect_and_crop_plate
+    if self.model and self.use_yolo:
+       │              └ <app.services.detector.PlateDetector object at 0x7f901dc99d90>
+       └ <app.services.detector.PlateDetector object at 0x7f901dc99d90>
+
+AttributeError: 'PlateDetector' object has no attribute 'model'
+2025-12-14 02:31:51.393 | ERROR    | app.routes.ocr:detect_plate_and_ocr:103 - Error inesperado en el procesamiento OCR: 'PlateDetector' object has no attribute 'model'
+Traceback (most recent call last):
+
+  File "/usr/local/bin/uvicorn", line 8, in <module>
+    sys.exit(main())
+    │   │    └ <Command main>
+    │   └ <built-in function exit>
+    └ <module 'sys' (built-in)>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1485, in __call__
+    return self.main(*args, **kwargs)
+           │    │     │       └ {}
+           │    │     └ ()
+           │    └ <function Command.main at 0x7f915e40dd00>
+           └ <Command main>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1406, in main
+    rv = self.invoke(ctx)
+         │    │      └ <click.core.Context object at 0x7f915f3d5050>
+         │    └ <function Command.invoke at 0x7f915e40d9e0>
+         └ <Command main>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1269, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           │   │      │    │           │   └ {'host': '0.0.0.0', 'port': 8000, 'app': 'app.main:app', 'uds': None, 'fd': None, 'reload': False, 'reload_dirs': (), 'reload...
+           │   │      │    │           └ <click.core.Context object at 0x7f915f3d5050>
+           │   │      │    └ <function main at 0x7f915e231da0>
+           │   │      └ <Command main>
+           │   └ <function Context.invoke at 0x7f915e40cc20>
+           └ <click.core.Context object at 0x7f915f3d5050>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 824, in invoke
+    return callback(*args, **kwargs)
+           │         │       └ {'host': '0.0.0.0', 'port': 8000, 'app': 'app.main:app', 'uds': None, 'fd': None, 'reload': False, 'reload_dirs': (), 'reload...
+           │         └ ()
+           └ <function main at 0x7f915e231da0>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/main.py", line 418, in main
+    run(
+    └ <function run at 0x7f915e3b7560>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/main.py", line 587, in run
+    server.run()
+    │      └ <function Server.run at 0x7f915e260a40>
+    └ <uvicorn.server.Server object at 0x7f915e5ff9d0>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 62, in run
+    return asyncio.run(self.serve(sockets=sockets))
+           │       │   │    │             └ None
+           │       │   │    └ <function Server.serve at 0x7f915e260ae0>
+           │       │   └ <uvicorn.server.Server object at 0x7f915e5ff9d0>
+           │       └ <function run at 0x7f915f0e7560>
+           └ <module 'asyncio' from '/usr/local/lib/python3.11/asyncio/__init__.py'>
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           │      │   └ <coroutine object Server.serve at 0x7f915e1b7450>
+           │      └ <function Runner.run at 0x7f915e5d7e20>
+           └ <asyncio.runners.Runner object at 0x7f915dd930d0>
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<Server.serve() running at /usr/local/lib/python3.11/site-packages/uvicorn/server.py:82> wai...
+           │    │     └ <cyfunction Loop.run_until_complete at 0x7f915dd79a80>
+           │    └ <uvloop.Loop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x7f915dd930d0>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/httptools_impl.py", line 419, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+                   └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x7f915dd93890>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 84, in __call__
+    return await self.app(scope, receive, send)
+                 │    │   │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d10e6...
+                 │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+                 │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+                 │    └ <fastapi.applications.FastAPI object at 0x7f915cf46510>
+                 └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x7f915dd93890>
+  File "/usr/local/lib/python3.11/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+                           │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d10e6...
+                           │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+                           └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+  File "/usr/local/lib/python3.11/site-packages/starlette/applications.py", line 123, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d10e6...
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x7f901dcb0fd0>
+          └ <fastapi.applications.FastAPI object at 0x7f915cf46510>
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+          │    │   │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x7f901dcc67a0>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x7f901dcb16d0>
+          └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x7f901dcb0fd0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+          │                            │    │    │     │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x7f901dcc67a0>
+          │                            │    │    │     │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │                            │    │    │     └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │                            │    │    └ <starlette.requests.Request object at 0x7f901d10e6d0>
+          │                            │    └ <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>
+          │                            └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x7f901dcb16d0>
+          └ <function wrap_app_handling_exceptions at 0x7f915cfc84a0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba58a0>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          └ <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 762, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba58a0>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <bound method Router.app of <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>>
+          └ <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 782, in app
+    await route.handle(scope, receive, send)
+          │     │      │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba58a0>
+          │     │      │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │     │      └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │     └ <function Route.handle at 0x7f915cfc9c60>
+          └ APIRoute(path='/api/v1/ocr/detect', name='detect_plate_and_ocr', methods=['POST'])
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba58a0>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <function request_response.<locals>.app at 0x7f901dcc5f80>
+          └ APIRoute(path='/api/v1/ocr/detect', name='detect_plate_and_ocr', methods=['POST'])
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+          │                            │    │        │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba58a0>
+          │                            │    │        │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │                            │    │        └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │                            │    └ <starlette.requests.Request object at 0x7f901d10e710>
+          │                            └ <function request_response.<locals>.app.<locals>.app at 0x7f901dba5260>
+          └ <function wrap_app_handling_exceptions at 0x7f915cfc84a0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba5a80>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          └ <function request_response.<locals>.app.<locals>.app at 0x7f901dba5260>
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 72, in app
+    response = await func(request)
+                     │    └ <starlette.requests.Request object at 0x7f901d10e710>
+                     └ <function get_request_handler.<locals>.app at 0x7f901dcc5ee0>
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 294, in app
+    raw_response = await run_endpoint_function(
+                         └ <function run_endpoint_function at 0x7f915d183e20>
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+                 │         │      └ {'file': UploadFile(filename='image.jpg', size=1267818, headers=Headers({'content-disposition': 'form-data; name="file"; file...
+                 │         └ <function detect_plate_and_ocr at 0x7f901dc963e0>
+                 └ <fastapi.dependencies.models.Dependant object at 0x7f901dcbff50>
+
+> File "/app/app/routes/ocr.py", line 49, in detect_plate_and_ocr
+    cropped_plate_image, detections = detector.detect_and_crop_plate(image_np)
+                                      │        │                     └ array([[[ 92,  76,  77],
+                                      │        │                               [ 92,  76,  77],
+                                      │        │                               [ 92,  76,  77],
+                                      │        │                               ...,
+                                      │        │                               [ 51,  70,  73],
+                                      │        │                               [ 52...
+                                      │        └ <function PlateDetector.detect_and_crop_plate at 0x7f913abedc60>
+                                      └ <app.services.detector.PlateDetector object at 0x7f901dc99d90>
+
+  File "/app/app/services/detector.py", line 29, in detect_and_crop_plate
+    if self.model and self.use_yolo:
+       │              └ <app.services.detector.PlateDetector object at 0x7f901dc99d90>
+       └ <app.services.detector.PlateDetector object at 0x7f901dc99d90>
+
+AttributeError: 'PlateDetector' object has no attribute 'model'
+2025-12-14 02:32:41.100 | ERROR    | app.routes.ocr:detect_plate_and_ocr:103 - Error inesperado en el procesamiento OCR: 'PlateDetector' object has no attribute 'model'
+Traceback (most recent call last):
+
+  File "/usr/local/bin/uvicorn", line 8, in <module>
+    sys.exit(main())
+    │   │    └ <Command main>
+    │   └ <built-in function exit>
+    └ <module 'sys' (built-in)>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1485, in __call__
+    return self.main(*args, **kwargs)
+           │    │     │       └ {}
+           │    │     └ ()
+           │    └ <function Command.main at 0x7f915e40dd00>
+           └ <Command main>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1406, in main
+    rv = self.invoke(ctx)
+         │    │      └ <click.core.Context object at 0x7f915f3d5050>
+         │    └ <function Command.invoke at 0x7f915e40d9e0>
+         └ <Command main>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1269, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           │   │      │    │           │   └ {'host': '0.0.0.0', 'port': 8000, 'app': 'app.main:app', 'uds': None, 'fd': None, 'reload': False, 'reload_dirs': (), 'reload...
+           │   │      │    │           └ <click.core.Context object at 0x7f915f3d5050>
+           │   │      │    └ <function main at 0x7f915e231da0>
+           │   │      └ <Command main>
+           │   └ <function Context.invoke at 0x7f915e40cc20>
+           └ <click.core.Context object at 0x7f915f3d5050>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 824, in invoke
+    return callback(*args, **kwargs)
+           │         │       └ {'host': '0.0.0.0', 'port': 8000, 'app': 'app.main:app', 'uds': None, 'fd': None, 'reload': False, 'reload_dirs': (), 'reload...
+           │         └ ()
+           └ <function main at 0x7f915e231da0>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/main.py", line 418, in main
+    run(
+    └ <function run at 0x7f915e3b7560>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/main.py", line 587, in run
+    server.run()
+    │      └ <function Server.run at 0x7f915e260a40>
+    └ <uvicorn.server.Server object at 0x7f915e5ff9d0>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 62, in run
+    return asyncio.run(self.serve(sockets=sockets))
+           │       │   │    │             └ None
+           │       │   │    └ <function Server.serve at 0x7f915e260ae0>
+           │       │   └ <uvicorn.server.Server object at 0x7f915e5ff9d0>
+           │       └ <function run at 0x7f915f0e7560>
+           └ <module 'asyncio' from '/usr/local/lib/python3.11/asyncio/__init__.py'>
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           │      │   └ <coroutine object Server.serve at 0x7f915e1b7450>
+           │      └ <function Runner.run at 0x7f915e5d7e20>
+           └ <asyncio.runners.Runner object at 0x7f915dd930d0>
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<Server.serve() running at /usr/local/lib/python3.11/site-packages/uvicorn/server.py:82> wai...
+           │    │     └ <cyfunction Loop.run_until_complete at 0x7f915dd79a80>
+           │    └ <uvloop.Loop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x7f915dd930d0>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/httptools_impl.py", line 419, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+                   └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x7f915dd93890>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 84, in __call__
+    return await self.app(scope, receive, send)
+                 │    │   │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d10fe...
+                 │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+                 │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+                 │    └ <fastapi.applications.FastAPI object at 0x7f915cf46510>
+                 └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x7f915dd93890>
+  File "/usr/local/lib/python3.11/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+                           │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d10fe...
+                           │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+                           └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+  File "/usr/local/lib/python3.11/site-packages/starlette/applications.py", line 123, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d10fe...
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x7f901dcb0fd0>
+          └ <fastapi.applications.FastAPI object at 0x7f915cf46510>
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+          │    │   │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x7f901db08cc0>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x7f901dcb16d0>
+          └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x7f901dcb0fd0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+          │                            │    │    │     │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x7f901db08cc0>
+          │                            │    │    │     │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │                            │    │    │     └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │                            │    │    └ <starlette.requests.Request object at 0x7f901d10fe90>
+          │                            │    └ <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>
+          │                            └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x7f901dcb16d0>
+          └ <function wrap_app_handling_exceptions at 0x7f915cfc84a0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba5d00>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          └ <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 762, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba5d00>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <bound method Router.app of <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>>
+          └ <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 782, in app
+    await route.handle(scope, receive, send)
+          │     │      │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba5d00>
+          │     │      │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │     │      └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │     └ <function Route.handle at 0x7f915cfc9c60>
+          └ APIRoute(path='/api/v1/ocr/detect', name='detect_plate_and_ocr', methods=['POST'])
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba5d00>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <function request_response.<locals>.app at 0x7f901dcc5f80>
+          └ APIRoute(path='/api/v1/ocr/detect', name='detect_plate_and_ocr', methods=['POST'])
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+          │                            │    │        │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba5d00>
+          │                            │    │        │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │                            │    │        └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │                            │    └ <starlette.requests.Request object at 0x7f901d10fb10>
+          │                            └ <function request_response.<locals>.app.<locals>.app at 0x7f901dba5440>
+          └ <function wrap_app_handling_exceptions at 0x7f915cfc84a0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba5300>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          └ <function request_response.<locals>.app.<locals>.app at 0x7f901dba5440>
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 72, in app
+    response = await func(request)
+                     │    └ <starlette.requests.Request object at 0x7f901d10fb10>
+                     └ <function get_request_handler.<locals>.app at 0x7f901dcc5ee0>
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 294, in app
+    raw_response = await run_endpoint_function(
+                         └ <function run_endpoint_function at 0x7f915d183e20>
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+                 │         │      └ {'file': UploadFile(filename='image.jpg', size=1267818, headers=Headers({'content-disposition': 'form-data; name="file"; file...
+                 │         └ <function detect_plate_and_ocr at 0x7f901dc963e0>
+                 └ <fastapi.dependencies.models.Dependant object at 0x7f901dcbff50>
+
+> File "/app/app/routes/ocr.py", line 49, in detect_plate_and_ocr
+    cropped_plate_image, detections = detector.detect_and_crop_plate(image_np)
+                                      │        │                     └ array([[[ 92,  76,  77],
+                                      │        │                               [ 92,  76,  77],
+                                      │        │                               [ 92,  76,  77],
+                                      │        │                               ...,
+                                      │        │                               [ 51,  70,  73],
+                                      │        │                               [ 52...
+                                      │        └ <function PlateDetector.detect_and_crop_plate at 0x7f913abedc60>
+                                      └ <app.services.detector.PlateDetector object at 0x7f901dc99d90>
+
+  File "/app/app/services/detector.py", line 29, in detect_and_crop_plate
+    if self.model and self.use_yolo:
+       │              └ <app.services.detector.PlateDetector object at 0x7f901dc99d90>
+       └ <app.services.detector.PlateDetector object at 0x7f901dc99d90>
+
+AttributeError: 'PlateDetector' object has no attribute 'model'
+2025-12-14 02:32:57.864 | ERROR    | app.routes.ocr:detect_plate_and_ocr:103 - Error inesperado en el procesamiento OCR: 'PlateDetector' object has no attribute 'model'
+Traceback (most recent call last):
+
+  File "/usr/local/bin/uvicorn", line 8, in <module>
+    sys.exit(main())
+    │   │    └ <Command main>
+    │   └ <built-in function exit>
+    └ <module 'sys' (built-in)>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1485, in __call__
+    return self.main(*args, **kwargs)
+           │    │     │       └ {}
+           │    │     └ ()
+           │    └ <function Command.main at 0x7f915e40dd00>
+           └ <Command main>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1406, in main
+    rv = self.invoke(ctx)
+         │    │      └ <click.core.Context object at 0x7f915f3d5050>
+         │    └ <function Command.invoke at 0x7f915e40d9e0>
+         └ <Command main>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1269, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           │   │      │    │           │   └ {'host': '0.0.0.0', 'port': 8000, 'app': 'app.main:app', 'uds': None, 'fd': None, 'reload': False, 'reload_dirs': (), 'reload...
+           │   │      │    │           └ <click.core.Context object at 0x7f915f3d5050>
+           │   │      │    └ <function main at 0x7f915e231da0>
+           │   │      └ <Command main>
+           │   └ <function Context.invoke at 0x7f915e40cc20>
+           └ <click.core.Context object at 0x7f915f3d5050>
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 824, in invoke
+    return callback(*args, **kwargs)
+           │         │       └ {'host': '0.0.0.0', 'port': 8000, 'app': 'app.main:app', 'uds': None, 'fd': None, 'reload': False, 'reload_dirs': (), 'reload...
+           │         └ ()
+           └ <function main at 0x7f915e231da0>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/main.py", line 418, in main
+    run(
+    └ <function run at 0x7f915e3b7560>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/main.py", line 587, in run
+    server.run()
+    │      └ <function Server.run at 0x7f915e260a40>
+    └ <uvicorn.server.Server object at 0x7f915e5ff9d0>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 62, in run
+    return asyncio.run(self.serve(sockets=sockets))
+           │       │   │    │             └ None
+           │       │   │    └ <function Server.serve at 0x7f915e260ae0>
+           │       │   └ <uvicorn.server.Server object at 0x7f915e5ff9d0>
+           │       └ <function run at 0x7f915f0e7560>
+           └ <module 'asyncio' from '/usr/local/lib/python3.11/asyncio/__init__.py'>
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           │      │   └ <coroutine object Server.serve at 0x7f915e1b7450>
+           │      └ <function Runner.run at 0x7f915e5d7e20>
+           └ <asyncio.runners.Runner object at 0x7f915dd930d0>
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<Server.serve() running at /usr/local/lib/python3.11/site-packages/uvicorn/server.py:82> wai...
+           │    │     └ <cyfunction Loop.run_until_complete at 0x7f915dd79a80>
+           │    └ <uvloop.Loop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x7f915dd930d0>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/httptools_impl.py", line 419, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+                   └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x7f915dd93890>
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 84, in __call__
+    return await self.app(scope, receive, send)
+                 │    │   │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1114...
+                 │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+                 │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+                 │    └ <fastapi.applications.FastAPI object at 0x7f915cf46510>
+                 └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x7f915dd93890>
+  File "/usr/local/lib/python3.11/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+                           │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1114...
+                           │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+                           └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+  File "/usr/local/lib/python3.11/site-packages/starlette/applications.py", line 123, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1114...
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x7f901dcb0fd0>
+          └ <fastapi.applications.FastAPI object at 0x7f915cf46510>
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+          │    │   │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x7f901dba59e0>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x7f901dcb16d0>
+          └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x7f901dcb0fd0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+          │                            │    │    │     │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x7f901dba59e0>
+          │                            │    │    │     │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │                            │    │    │     └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │                            │    │    └ <starlette.requests.Request object at 0x7f901d110690>
+          │                            │    └ <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>
+          │                            └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x7f901dcb16d0>
+          └ <function wrap_app_handling_exceptions at 0x7f915cfc84a0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba5ee0>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          └ <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 762, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba5ee0>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <bound method Router.app of <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>>
+          └ <fastapi.routing.APIRouter object at 0x7f901dcbe3d0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 782, in app
+    await route.handle(scope, receive, send)
+          │     │      │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba5ee0>
+          │     │      │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │     │      └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │     └ <function Route.handle at 0x7f915cfc9c60>
+          └ APIRoute(path='/api/v1/ocr/detect', name='detect_plate_and_ocr', methods=['POST'])
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba5ee0>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │    └ <function request_response.<locals>.app at 0x7f901dcc5f80>
+          └ APIRoute(path='/api/v1/ocr/detect', name='detect_plate_and_ocr', methods=['POST'])
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+          │                            │    │        │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba5ee0>
+          │                            │    │        │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │                            │    │        └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          │                            │    └ <starlette.requests.Request object at 0x7f901d111510>
+          │                            └ <function request_response.<locals>.app.<locals>.app at 0x7f901dba56c0>
+          └ <function wrap_app_handling_exceptions at 0x7f915cfc84a0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7f901dba54e0>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7f901d1...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('172.20.0.4', 8000), 'c...
+          └ <function request_response.<locals>.app.<locals>.app at 0x7f901dba56c0>
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 72, in app
+    response = await func(request)
+                     │    └ <starlette.requests.Request object at 0x7f901d111510>
+                     └ <function get_request_handler.<locals>.app at 0x7f901dcc5ee0>
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 294, in app
+    raw_response = await run_endpoint_function(
+                         └ <function run_endpoint_function at 0x7f915d183e20>
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+                 │         │      └ {'file': UploadFile(filename='image.jpg', size=1267818, headers=Headers({'content-disposition': 'form-data; name="file"; file...
+                 │         └ <function detect_plate_and_ocr at 0x7f901dc963e0>
+                 └ <fastapi.dependencies.models.Dependant object at 0x7f901dcbff50>
+
+> File "/app/app/routes/ocr.py", line 49, in detect_plate_and_ocr
+    cropped_plate_image, detections = detector.detect_and_crop_plate(image_np)
+                                      │        │                     └ array([[[ 92,  76,  77],
+                                      │        │                               [ 92,  76,  77],
+                                      │        │                               [ 92,  76,  77],
+                                      │        │                               ...,
+                                      │        │                               [ 51,  70,  73],
+                                      │        │                               [ 52...
+                                      │        └ <function PlateDetector.detect_and_crop_plate at 0x7f913abedc60>
+                                      └ <app.services.detector.PlateDetector object at 0x7f901dc99d90>
+
+  File "/app/app/services/detector.py", line 29, in detect_and_crop_plate
+    if self.model and self.use_yolo:
+       │              └ <app.services.detector.PlateDetector object at 0x7f901dc99d90>
+       └ <app.services.detector.PlateDetector object at 0x7f901dc99d90>
+
+AttributeError: 'PlateDetector' object has no attribute 'model'

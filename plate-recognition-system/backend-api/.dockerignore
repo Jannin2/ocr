@@ -1,0 +1,13 @@
+# backend-api/.dockerignore
+
+# Ignorar archivos y directorios temporales o de desarrollo
+.git
+.gitignore
+.dockerignore
+vendor
+*.log
+*.test
+*.out
+tmp
+# Binario de Go que se creará en el build
+api

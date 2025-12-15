@@ -1,0 +1,16 @@
+[
+    {
+      "plate": "SIN123",
+      "model": "Sandero",
+      "brand": "Renault",
+      "color": "Rojo",
+      "owner_id": "1001001000"
+    },
+    {
+      "plate": "CON456",
+      "model": "Spark GT",
+      "brand": "Chevrolet",
+      "color": "Blanco",
+      "owner_id": "2002002000"
+    }
+  ]

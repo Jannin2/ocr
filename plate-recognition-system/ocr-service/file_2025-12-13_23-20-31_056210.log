@@ -1,0 +1,4 @@
+2025-12-13 23:20:31.070 | INFO     | app.main:startup_event:34 - --- OCR Plate Recognition Service v1.0.0 iniciando... ---
+2025-12-13 23:20:31.070 | INFO     | app.main:startup_event:36 - Modo DEBUG activado.
+2025-12-13 23:20:35.983 | INFO     | app.services.detector:_fallback_detect:113 - Iniciando detección de FALLBACK (contornos)...
+2025-12-13 23:20:36.044 | WARNING  | app.services.detector:_fallback_detect:165 - Detección de fallback fallida. No se detectó placa.

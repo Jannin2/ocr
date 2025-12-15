@@ -1,0 +1,12 @@
+# ocr-service/.dockerignore
+
+# Ignorar archivos y directorios temporales o de desarrollo
+.git
+.gitignore
+.dockerignore
+__pycache__
+*.pyc
+*.log
+.mypy_cache
+.pytest_cache
+venv

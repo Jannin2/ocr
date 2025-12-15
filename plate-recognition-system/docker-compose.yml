@@ -1,0 +1,56 @@
+
+version: '3.8'
+
+services:
+  
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongo-user
+      MONGO_INITDB_ROOT_PASSWORD: mongo-password
+      MONGO_INITDB_DATABASE: infracciones_db
+    volumes:
+      - mongo-data:/data/db
+      - ./database/init/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    ports:
+      - "27017:27017"
+
+  ocr-service:
+    build:
+      context: ./ocr-service
+      dockerfile: Dockerfile
+    container_name: ocr-service
+    restart: on-failure
+    depends_on:
+      - mongodb 
+    environment:
+      - PORT=8000
+      - YOLO_MODEL_PATH=./models/yolov8n.pt
+
+    ports:
+      - "8000:8000"
+
+  backend-api:
+    build:
+      context: ./backend-api
+      dockerfile: Dockerfile
+    container_name: backend-api
+    restart: on-failure
+    depends_on:
+      mongodb:
+        condition: service_started
+      ocr-service:
+        condition: service_started
+    environment:
+      - MONGO_URI=mongodb://mongo-user:mongo-password@mongodb:27017
+      - MONGO_DB_NAME=infracciones_db
+      - OCR_SERVICE_URL=http://ocr-service:8000
+      - APP_PORT=8080
+      - DEBUG=true
+    ports:
+      - "8080:8080"
+      
+volumes:
+  mongo-data:

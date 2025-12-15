@@ -1,0 +1,19 @@
+2025-12-14 01:58:22.217 | INFO     | app.main:startup_event:34 - --- OCR Plate Recognition Service v1.0.0 iniciando... ---
+2025-12-14 01:58:22.219 | INFO     | app.main:startup_event:36 - Modo DEBUG activado.
+2025-12-14 01:58:26.693 | INFO     | app.services.detector:_fallback_detect:113 - Iniciando detección de FALLBACK (contornos)...
+2025-12-14 01:58:28.646 | INFO     | app.services.detector:_fallback_detect:159 - Fallback detectó placa en: x=655, y=2081, w=85, h=43
+2025-12-14 01:58:29.305 | INFO     | app.services.ocr_engine:read_plate_multiple_configs:150 - Best config: none - Text: '' - Conf: 0.0%
+2025-12-14 01:58:29.307 | WARNING  | app.routes.ocr:detect_plate_and_ocr:72 - Baja confianza (0.0%) en el resultado: 
+2025-12-14 01:58:29.308 | INFO     | app.routes.ocr:detect_plate_and_ocr:90 - Procesamiento finalizado en 2.83s para placa: 
+2025-12-14 01:59:15.710 | INFO     | app.services.detector:_fallback_detect:113 - Iniciando detección de FALLBACK (contornos)...
+2025-12-14 01:59:17.677 | INFO     | app.services.detector:_fallback_detect:159 - Fallback detectó placa en: x=655, y=2081, w=85, h=43
+2025-12-14 01:59:18.390 | INFO     | app.services.ocr_engine:read_plate_multiple_configs:150 - Best config: none - Text: '' - Conf: 0.0%
+2025-12-14 01:59:18.392 | WARNING  | app.routes.ocr:detect_plate_and_ocr:72 - Baja confianza (0.0%) en el resultado: 
+2025-12-14 01:59:18.393 | INFO     | app.routes.ocr:detect_plate_and_ocr:90 - Procesamiento finalizado en 2.86s para placa: 
+2025-12-14 01:59:29.365 | INFO     | app.services.detector:_fallback_detect:113 - Iniciando detección de FALLBACK (contornos)...
+2025-12-14 01:59:31.341 | INFO     | app.services.detector:_fallback_detect:159 - Fallback detectó placa en: x=655, y=2081, w=85, h=43
+2025-12-14 01:59:32.197 | INFO     | app.services.ocr_engine:read_plate_multiple_configs:150 - Best config: none - Text: '' - Conf: 0.0%
+2025-12-14 01:59:32.198 | WARNING  | app.routes.ocr:detect_plate_and_ocr:72 - Baja confianza (0.0%) en el resultado: 
+2025-12-14 01:59:32.199 | INFO     | app.routes.ocr:detect_plate_and_ocr:90 - Procesamiento finalizado en 3.01s para placa: 
+2025-12-14 02:05:39.335 | INFO     | app.services.detector:_fallback_detect:113 - Iniciando detección de FALLBACK (contornos)...
+2025-12-14 02:05:39.382 | WARNING  | app.services.detector:_fallback_detect:165 - Detección de fallback fallida. No se detectó placa.
