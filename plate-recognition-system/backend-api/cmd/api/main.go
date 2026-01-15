@@ -42,7 +42,7 @@ func main() {
 
     apiV1 := router.Group("/api/v1")
     {
-       apiV1.POST("/plates/*action", plateHandler.QueryInfractionsByImage)
+       apiV1.POST("/plates/query", plateHandler.QueryInfractionsByImage)
 
        infractionRoutes := apiV1.Group("/infractions")
        {

@@ -1,0 +1,23 @@
+2026-01-07 02:30:52.085 | INFO     | app.main:startup_event:30 - --- OCR Plate Recognition Service v1.0.0 iniciando... ---
+2026-01-07 02:30:52.087 | INFO     | app.main:startup_event:32 - Modo DEBUG activado.
+2026-01-07 02:41:07.520 | INFO     | app.routes.ocr:detect_plate_and_ocr:35 - ============================================================
+2026-01-07 02:41:07.521 | INFO     | app.routes.ocr:detect_plate_and_ocr:36 - 📸 Nueva petición de detección OCR
+2026-01-07 02:41:07.522 | INFO     | app.routes.ocr:detect_plate_and_ocr:37 - ============================================================
+2026-01-07 02:41:07.523 | INFO     | app.routes.ocr:detect_plate_and_ocr:48 - 📦 Archivo recibido:
+2026-01-07 02:41:07.524 | INFO     | app.routes.ocr:detect_plate_and_ocr:49 -    - Nombre: plate.jpg
+2026-01-07 02:41:07.525 | INFO     | app.routes.ocr:detect_plate_and_ocr:50 -    - Content-Type: application/octet-stream
+2026-01-07 02:41:07.526 | ERROR    | app.routes.ocr:detect_plate_and_ocr:55 - ❌ Content-Type inválido: application/octet-stream
+2026-01-07 02:42:15.511 | INFO     | app.routes.ocr:detect_plate_and_ocr:35 - ============================================================
+2026-01-07 02:42:15.512 | INFO     | app.routes.ocr:detect_plate_and_ocr:36 - 📸 Nueva petición de detección OCR
+2026-01-07 02:42:15.513 | INFO     | app.routes.ocr:detect_plate_and_ocr:37 - ============================================================
+2026-01-07 02:42:15.514 | INFO     | app.routes.ocr:detect_plate_and_ocr:48 - 📦 Archivo recibido:
+2026-01-07 02:42:15.515 | INFO     | app.routes.ocr:detect_plate_and_ocr:49 -    - Nombre: placa2.jpg
+2026-01-07 02:42:15.517 | INFO     | app.routes.ocr:detect_plate_and_ocr:50 -    - Content-Type: image/jpeg
+2026-01-07 02:42:15.518 | INFO     | app.routes.ocr:detect_plate_and_ocr:66 - ✅ Archivo leído: 93568 bytes
+2026-01-07 02:42:15.545 | INFO     | app.routes.ocr:detect_plate_and_ocr:107 - ✅ Imagen decodificada: (675, 1100, 3)
+2026-01-07 02:42:15.546 | INFO     | app.routes.ocr:detect_plate_and_ocr:108 -    - Dimensiones: 1100x675
+2026-01-07 02:42:15.547 | INFO     | app.routes.ocr:detect_plate_and_ocr:109 -    - Canales: 3
+2026-01-07 02:42:15.548 | INFO     | app.routes.ocr:detect_plate_and_ocr:121 - 🔄 Iniciando pipeline de detección OCR...
+2026-01-07 02:42:15.549 | ERROR    | app.routes.ocr:detect_plate_and_ocr:232 - ============================================================
+2026-01-07 02:42:15.550 | ERROR    | app.routes.ocr:detect_plate_and_ocr:233 - ❌ ERROR INESPERADO: 'PlateDetector' object has no attribute 'is_available'
+2026-01-07 02:42:15.551 | ERROR    | app.routes.ocr:detect_plate_and_ocr:234 - ============================================================

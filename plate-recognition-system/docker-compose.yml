@@ -1,5 +1,4 @@
 
-version: '3.8'
 
 services:
   
@@ -24,7 +23,9 @@ services:
     container_name: ocr-service
     restart: on-failure
     depends_on:
-      - mongodb 
+      - mongodb
+    volumes:
+      - ./ocr-service:/app
     environment:
       - PORT=8000
       - YOLO_MODEL_PATH=./models/yolov8n.pt

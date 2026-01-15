@@ -1,0 +1,2 @@
+2026-01-07 00:52:25.728 | INFO     | app.main:startup_event:30 - --- OCR Plate Recognition Service v1.0.0 iniciando... ---
+2026-01-07 00:52:25.730 | INFO     | app.main:startup_event:32 - Modo DEBUG activado.

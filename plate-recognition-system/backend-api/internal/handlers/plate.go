@@ -41,7 +41,7 @@ func (h *PlateHandler) QueryInfractionsByImage(c *gin.Context) {
 	result, err := h.InfractionService.QueryInfractions(c.Request.Context(), imageBytes)
 	if err != nil {
 		if err.Error() == "el servicio OCR no pudo reconocer una placa válida" {
-			utils.NotFoundError(c, err.Error())
+			utils.BadRequestError(c, "No se pudo detectar una placa clara en la imagen.")
 			return
 		}
 		if err.Error() == "error al procesar imagen para detección de placa" {

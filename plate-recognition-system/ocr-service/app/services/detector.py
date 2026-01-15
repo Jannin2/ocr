@@ -1,163 +1,276 @@
-import imutils
+"""
+Módulo de detección de placas usando YOLOv8
+"""
 import cv2
 import numpy as np
-import os
-from ultralytics import YOLO
-from typing import Optional, List, Tuple
+from typing import Optional, Tuple
 from loguru import logger
 from pathlib import Path
-from ..models.schemas import PlateDetection
-from ..config import settings
+import os
+
 
 class PlateDetector:
+    """Detector de placas vehiculares usando YOLO"""
 
+    def __init__(self, model_path: str = "./models/yolov8n.pt", confidence: float = 0.25):
+        """
+        Inicializar detector YOLO
 
-    def __init__(self):
-        self.model_path = settings.YOLO_MODEL_PATH
-        self.confidence_threshold = settings.YOLO_CONFIDENCE
-        self.iou_threshold = settings.YOLO_IOU_THRESHOLD
-        self.use_yolo = settings.USE_YOLO
-        self.model: Optional[YOLO] = None
+        Args:
+            model_path: Ruta al modelo YOLO (.pt)
+            confidence: Umbral de confianza (0-1)
+        """
+        self.model_path = Path(model_path)
+        self.confidence = confidence
+        self.model = None
+        self.model_loaded = False
 
-        if self.use_yolo:
-            self._load_model()
-        else:
-            logger.warning("YOLOv8 está deshabilitado por configuración. Usando detección fallback.")
-
+        self._load_model()
 
     def _load_model(self):
-        """Carga el modelo YOLOv8 si el archivo existe."""
-        if Path(self.model_path).exists():
-            try:
+        """Cargar modelo YOLO"""
+        try:
+            from ultralytics import YOLO
 
-                self.model = YOLO(self.model_path)
-                logger.info(f"✅ Modelo YOLOv8 cargado desde: {self.model_path}")
-            except Exception as e:
-                logger.error(f"❌ Error al cargar modelo YOLOv8: {e}. Usando detección fallback.")
-                self.model = None
-                self.use_yolo = False
-        else:
-            logger.error(f"❌ Archivo de modelo YOLOv8 no encontrado en: {self.model_path}. Usando detección fallback.")
-            self.use_yolo = False
+            # Intentar cargar modelo desde ruta especificada
+            if self.model_path.exists():
+                logger.info(f"📂 Cargando modelo desde: {self.model_path}")
+                self.model = YOLO(str(self.model_path))
+            else:
+                logger.warning(f"⚠️ Modelo no encontrado en {self.model_path}")
+                logger.info("📥 Descargando YOLOv8n por defecto...")
+                self.model = YOLO('yolov8n.pt')
 
-    def detect_and_crop_plate(self, image: np.ndarray) -> Tuple[Optional[np.ndarray], List[PlateDetection]]:
+            self.model_loaded = True
+            logger.info(f"✅ Modelo YOLOv8 cargado exitosamente")
 
-        if self.model and self.use_yolo:
-            cropped_image, detections = self._yolo_detect(image)
-        else:
-            cropped_image, detections = self._fallback_detect(image)
+        except ImportError:
+            logger.error("❌ Ultralytics no instalado. Ejecuta: pip install ultralytics")
+            self.model_loaded = False
+        except Exception as e:
+            logger.error(f"❌ Error al cargar modelo YOLO: {e}")
+            self.model_loaded = False
 
-        if settings.DEBUG and cropped_image is not None:
-            self._save_debug_image(cropped_image, "detected_plate_final.jpg")
+    def is_available(self) -> bool:
+        """Verificar si el detector está disponible"""
+        return self.model_loaded and self.model is not None
 
-        return cropped_image, detections
-    def _yolo_detect(self, image: np.ndarray) -> Tuple[Optional[np.ndarray], List[PlateDetection]]:
-        """Lógica de detección con YOLOv8."""
-        logger.info("Iniciando detección con YOLOv8...")
-        results = self.model.predict(
-            source=image,
-            conf=self.confidence_threshold,
-            iou=self.iou_threshold,
-            classes=None,
-            verbose=False
-        )
+    def detect_and_crop(self, image: np.ndarray) -> Optional[np.ndarray]:
+        """
+        Detectar y recortar placa desde imagen
 
-        detections: List[PlateDetection] = []
-        cropped_image: Optional[np.ndarray] = None
+        Args:
+            image: Imagen completa (BGR)
 
-        if results:
-            res = results[0]
-            if res.boxes:
-                for box in res.boxes:
-                    conf = box.conf.item() * 100
-                    cls = int(box.cls.item())
-                    label = res.names[cls] if res.names and cls < len(res.names) else "plate"
+        Returns:
+            ROI de la placa recortada o None
+        """
+        if not self.is_available():
+            logger.warning("⚠️ YOLO no disponible, saltando detección")
+            return None
 
-                    x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
+        try:
+            logger.info("🔍 Iniciando detección con YOLOv8...")
 
-                    det = PlateDetection(
-                        x=x1,
-                        y=y1,
-                        width=x2 - x1,
-                        height=y2 - y1,
-                        confidence=conf,
-                        label=label
-                    )
-                    detections.append(det)
+            # Ejecutar inferencia
+            results = self.model(image, conf=self.confidence, verbose=False)
 
-                best_det = max(detections, key=lambda d: d.confidence, default=None)
+            if not results or len(results) == 0:
+                logger.warning("⚠️ YOLO no retornó resultados")
+                return None
 
-                if best_det:
-                    x1, y1 = best_det.x, best_det.y
-                    x2, y2 = x1 + best_det.width, y1 + best_det.height
+            # Obtener detecciones
+            detections = results[0].boxes
 
-                    h, w, _ = image.shape
-                    x1, y1 = max(0, x1), max(0, y1)
-                    x2, y2 = min(w, x2), min(h, y2)
+            if detections is None or len(detections) == 0:
+                logger.warning("⚠️ No se detectaron objetos")
+                return None
 
-                    cropped_image = image[y1:y2, x1:x2]
-                    logger.info(f"YOLOv8 detectó {len(detections)} placas. Recortada con confianza: {best_det.confidence:.1f}%")
+            logger.info(f"📊 YOLO detectó {len(detections)} objeto(s)")
 
-        return cropped_image, detections
+            # Seleccionar mejor detección
+            best_box = self._select_best_detection(detections, image.shape)
 
+            if best_box is None:
+                logger.warning("⚠️ No se encontró detección válida de placa")
+                return None
 
-    def _fallback_detect(self, image: np.ndarray) -> Tuple[Optional[np.ndarray], List[PlateDetection]]:
+            x, y, w, h, conf = best_box
+            logger.info(f"✅ Placa detectada: {w}x{h} en ({x},{y}) con confianza {conf:.1f}%")
 
-        logger.info("Iniciando detección de FALLBACK (contornos)...")
-        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+            # Validar que las coordenadas sean válidas
+            img_h, img_w = image.shape[:2]
 
-        bfilter = cv2.bilateralFilter(gray, 11, 17, 17)
+            if x < 0 or y < 0 or x + w > img_w or y + h > img_h:
+                logger.error(f"❌ Coordenadas fuera de límites: x={x}, y={y}, w={w}, h={h}, imagen={img_w}x{img_h}")
+                return None
 
-        edged = cv2.Canny(bfilter, 20, 200)
+            # IMPORTANTE: Expandir el bounding box
+            padding_x = int(w * 0.1)
+            padding_y = int(h * 0.15)
 
-        keypoints = cv2.findContours(edged.copy(), cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
-        contours = imutils.grab_contours(keypoints)
-        contours = sorted(contours, key=cv2.contourArea, reverse=True)[:10] # Top 10 áreas
+            x_expanded = max(0, x - padding_x)
+            y_expanded = max(0, y - padding_y)
+            w_expanded = min(img_w - x_expanded, w + 2 * padding_x)
+            h_expanded = min(img_h - y_expanded, h + 2 * padding_y)
 
-        location: Optional[np.ndarray] = None
-        detections: List[PlateDetection] = []
+            logger.info(f"📏 Expandiendo: ({x},{y},{w},{h}) → ({x_expanded},{y_expanded},{w_expanded},{h_expanded})")
 
-        for contour in contours:
-            approx = cv2.approxPolyDP(contour, 10, True)
-            if len(approx) == 4:
-                location = approx
+            # Recortar región EXPANDIDA
+            plate_roi = image[y_expanded:y_expanded+h_expanded, x_expanded:x_expanded+w_expanded]
 
-                x, y, w, h = cv2.boundingRect(location)
+            # Validar que el recorte no esté vacío
+            if plate_roi.size == 0 or plate_roi.shape[0] == 0 or plate_roi.shape[1] == 0:
+                logger.error(f"❌ ROI vacío después del recorte: {plate_roi.shape}")
+                return None
 
-                aspect_ratio = w / h
-                area = w * h
+            logger.info(f"✂️ ROI recortado exitosamente: {plate_roi.shape}")
 
-                if (1.5 < aspect_ratio < 4.5) and (area > 500):
+            # Validar que el recorte sea válido
+            if plate_roi.size == 0:
+                logger.error("❌ ROI vacío después del recorte")
+                return None
 
+            logger.info(f"✂️ ROI recortado: {plate_roi.shape}")
 
-                    x1, y1 = x, y
-                    x2, y2 = x + w, y + h
+            # Guardar imagen de debug si está configurado
+            self._save_debug_image(plate_roi)
 
-                    det = PlateDetection(
-                        x=x1,
-                        y=y1,
-                        width=w,
-                        height=h,
-                        confidence=50.0,
-                        label="fallback_plate"
-                    )
-                    detections.append(det)
+            return plate_roi
 
-                    logger.info(f"Fallback detectó placa en: x={x}, y={y}, w={w}, h={h}")
+        except Exception as e:
+            logger.error(f"❌ Error en detección YOLO: {e}", exc_info=True)
+            return None
 
+    def _select_best_detection(
+        self,
+        detections,
+        image_shape: Tuple[int, int, int]
+    ) -> Optional[Tuple[int, int, int, int, float]]:
+        """
+        Seleccionar la mejor detección de placa
 
-                    cropped_image = image[y:y+h, x:x+w]
-                    return cropped_image, detections
+        Returns:
+            Tupla (x, y, w, h, confidence) o None
+        """
+        candidates = []
 
-        logger.warning("Detección de fallback fallida. No se detectó placa.")
-        return None, detections
+        for det in detections:
+            # Obtener coordenadas y confianza
+            box = det.xyxy[0].cpu().numpy()  # [x1, y1, x2, y2]
+            conf = float(det.conf[0].cpu().numpy())
 
-    def _save_debug_image(self, image: np.ndarray, filename: str):
-            try:
-                 output_dir = "/app/debug_output"
-                 os.makedirs(output_dir, exist_ok=True)
+            x1, y1, x2, y2 = map(int, box)
+            w = x2 - x1
+            h = y2 - y1
 
-                 cv2.imwrite(os.path.join(output_dir, filename), image)
-                 logger.info(f"📢 DEBUG: Imagen de placa detectada guardada en /app/debug_output/{filename}")
-            except Exception as e:
-                 logger.error(f"❌ Error al guardar la imagen de debug: {e}")
+            # Validar dimensiones mínimas (más permisivo)
+            if w < 30 or h < 15:
+                logger.debug(f"⏭️ Detección muy pequeña: {w}x{h}")
+                continue
+
+            # Validar aspect ratio (placas ~3:1, pero más permisivo)
+            aspect_ratio = w / h if h > 0 else 0
+            if aspect_ratio < 1.0 or aspect_ratio > 8.0:
+                logger.debug(f"⏭️ Aspect ratio inválido: {aspect_ratio:.2f}")
+                continue
+
+            logger.info(f"✅ Candidato válido: {w}x{h}, ratio={aspect_ratio:.2f}, conf={conf*100:.1f}%")
+
+            # Calcular score compuesto
+            area = w * h
+            image_area = image_shape[0] * image_shape[1]
+            relative_size = area / image_area
+
+            # Penalizar detecciones muy grandes o muy pequeñas
+            size_score = 1.0
+            if relative_size > 0.5:
+                size_score = 0.5
+            elif relative_size < 0.01:
+                size_score = 0.7
+
+            composite_score = conf * size_score
+
+            candidates.append({
+                'box': (x1, y1, w, h),
+                'confidence': conf * 100,  # Convertir a porcentaje
+                'score': composite_score
+            })
+
+        if not candidates:
+            logger.warning("⚠️ No hay candidatos válidos después del filtrado")
+            return None
+
+        # Ordenar por score
+        candidates.sort(key=lambda x: x['score'], reverse=True)
+
+        best = candidates[0]
+        x, y, w, h = best['box']
+
+        logger.info(f"🎯 Mejor candidato: score={best['score']:.3f}, conf={best['confidence']:.1f}%")
+
+        return (x, y, w, h, best['confidence'])
+
+    def _save_debug_image(self, plate_roi: np.ndarray):
+        """Guardar imagen de debug si está configurado"""
+        try:
+            debug_dir = Path("./debug_output")
+            debug_dir.mkdir(exist_ok=True)
+
+            # Guardar imagen original recortada
+            output_path = debug_dir / "detected_plate_final.jpg"
+            success = cv2.imwrite(str(output_path), plate_roi)
+
+            if success:
+                logger.info(f"💾 ROI guardado: {output_path} ({plate_roi.shape[1]}x{plate_roi.shape[0]})")
+            else:
+                logger.error(f"❌ Error al guardar ROI")
+
+            # Guardar versión redimensionada
+            h, w = plate_roi.shape[:2]
+            if h < 100 or w < 300:
+                scale = max(100 / h, 300 / w, 3.0)
+                new_w = int(w * scale)
+                new_h = int(h * scale)
+                resized = cv2.resize(plate_roi, (new_w, new_h), interpolation=cv2.INTER_CUBIC)
+
+                resized_path = debug_dir / "detected_plate_resized.jpg"
+                cv2.imwrite(str(resized_path), resized)
+                logger.info(f"💾 Resized guardado: {resized_path} ({new_w}x{new_h})")
+
+        except Exception as e:
+            logger.error(f"❌ Error guardando debug: {e}", exc_info=True)
+
+    def _save_bbox_visualization(self, image: np.ndarray, x: int, y: int, w: int, h: int):
+        """Guardar imagen con el bounding box dibujado"""
+        try:
+            debug_dir = Path("./debug_output")
+            debug_dir.mkdir(exist_ok=True)
+
+            # Copiar imagen
+            img_with_box = image.copy()
+
+            # Dibujar rectángulo verde
+            cv2.rectangle(img_with_box, (x, y), (x + w, y + h), (0, 255, 0), 3)
+
+            # Agregar texto
+            text = f"{w}x{h}"
+            cv2.putText(img_with_box, text, (x, y - 10),
+                       cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+
+            # Guardar
+            bbox_path = debug_dir / "detected_with_bbox.jpg"
+            cv2.imwrite(str(bbox_path), img_with_box)
+            logger.info(f"💾 Bbox visualization guardada: {bbox_path}")
+
+        except Exception as e:
+            logger.warning(f"⚠️ No se pudo guardar visualización: {e}")
+
+    def get_model_info(self) -> dict:
+        """Obtener información del modelo"""
+        return {
+            "loaded": self.model_loaded,
+            "model_path": str(self.model_path),
+            "confidence_threshold": self.confidence,
+            "model_type": "YOLOv8" if self.model_loaded else None
+        }

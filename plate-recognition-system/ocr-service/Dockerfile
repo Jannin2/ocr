@@ -1,32 +1,64 @@
+# Dockerfile para OCR Service - VERSIÓN MEJORADA
+FROM python:3.11-slim
 
-FROM python:3.11-slim as build-stage
+# Variables de entorno
+ENV PYTHONUNBUFFERED=1
+ENV DEBIAN_FRONTEND=noninteractive
 
-ENV PYTHONDONTWRITEBYTECODE 1
-ENV PYTHONUNBUFFERED 1
-ENV TESSERACT_CMD "/usr/bin/tesseract" # Ruta estándar dentro del contenedor
-
-
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        tesseract-ocr \
-        libgl1 \
-        libsm6 \
-        libxext6 \
-        libxrender1 \
-    && apt-get clean \
+# Instalar dependencias del sistema
+RUN apt-get update && apt-get install -y \
+    # Tesseract y lenguajes
+    tesseract-ocr \
+    tesseract-ocr-spa \
+    tesseract-ocr-eng \
+    # OpenCV dependencies
+    libgl1 \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender-dev \
+    libgomp1 \
+    libgcc-s1 \
+    # Herramientas útiles
+    wget \
+    curl \
+    vim \
     && rm -rf /var/lib/apt/lists/*
 
+# Verificar instalación de Tesseract
+RUN tesseract --version && \
+    tesseract --list-langs
+
+# Crear directorio de trabajo
 WORKDIR /app
 
+# Copiar requirements primero (para cache)
+COPY requirements.txt .
 
-COPY requirements.txt /app/
-COPY models/ /app/models/
+# Actualizar pip
+RUN pip install --no-cache-dir --upgrade pip
 
+# Instalar dependencias de Python
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY /app/ /app/app/
-COPY .env /app/.env
+# Copiar código de la aplicación
+COPY app/ ./app/
 
+# Crear directorios necesarios
+RUN mkdir -p logs debug_output models
+
+# Descargar modelo YOLO si no existe
+RUN python -c "from ultralytics import YOLO; YOLO('yolov8n.pt')" || echo "YOLO download skipped"
+
+# Configurar permisos
+RUN chmod -R 755 /app
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:8000/health || exit 1
+
+# Exponer puerto
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Comando de inicio con reload para desarrollo
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
